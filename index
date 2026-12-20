@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chanakiyan S portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a VLSI design student focused on RTL design and design verification. Opens with an illustrated chip die whose blocks link to projects, then shows an approximate Booth multiplier MAC project with an interactive truncation-mode demo and timing waveform, a RISC-V pipeline in progress, skills, experience and achievements. Styled like a chip layout editor with coloured metal layers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mut:light-dark(#545c66,#a3acb8);--line:light-dark(#e3e7ec,#252b34);--card:light-dark(#f5f7f9,#151a21);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amb:#ffb400;--grn:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-size:22px;line-height:1.2}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:66ch;margin:0 0 28px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+.tag{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;margin:0 6px 8px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-family:"Space Grotesk";font-size:19px;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:18px;overflow-x:auto;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mut);white-space:nowrap;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:640px){nav .links{display:none}}
+.hire{background:var(--ink);color:var(--bg);text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}
+</style>
+<nav><div class="wrap">
+<b>Chanakiyan S</b>
+<div class="links"><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a></div>
+<a class="hire" href="#contact">Contact</a>
+</div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,6.5vw,76px);letter-spacing:-.02em}
+.role{font-size:clamp(19px,2.2vw,24px);font-weight:500;margin:16px 0 14px;font-family:"Space Grotesk"}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--grn) 14%,transparent);color:light-dark(#00703f,#4fd894)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--grn);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 28px}
+.facts div{font-size:15px;color:var(--mut)}.facts strong{display:block;font-family:"Space Grotesk";font-size:26px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+#die{width:100%;height:auto;display:block}
+#die a{cursor:pointer}#die a:hover .blk{filter:brightness(1.08)}#die a:focus-visible{outline:none}#die a:focus-visible .blk{stroke:var(--ink);stroke-width:4}
+.trace{stroke-dasharray:6 10;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-64}}
+</style>
+<header class="band hero"><div class="wrap">
+<div>
+<span class="status"><i></i>Open to DV and RTL internships, 2027</span>
+<h1 style="margin-top:18px">Chanakiyan S</h1>
+<p class="role">M.Tech VLSI Design student building and verifying digital hardware in Verilog and SystemVerilog.</p>
+<p class="lead" style="margin-bottom:0">I design RTL, verify it in simulation and prove it on FPGA. Right now that means a configurable approximate Booth MAC running on a Basys 3, and a 5-stage RISC-V pipeline on my bench.</p>
+<div class="facts">
+<div><strong>AIR 7823</strong>GATE 2025, EC</div>
+<div><strong>227 LUTs</strong>Booth MAC on Artix-7</div>
+<div><strong>1st prize</strong>Circuit Forge, 2024</div>
+</div>
+<div class="cta"><a class="btn p" href="#work">See my projects</a><a class="btn" href="https://github.com/chanakiyan-s" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/c6s7/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<svg id="die" viewBox="0 0 560 520" role="img" aria-label="Illustrated chip die whose blocks link to each project">
+<defs>
+<pattern id="hb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--blue)" opacity=".16"/><line y2="8" stroke="var(--blue)" stroke-width="2" opacity=".45"/></pattern>
+<pattern id="ha" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="var(--amb)" opacity=".18"/><line y2="8" stroke="var(--amb)" stroke-width="2" opacity=".6"/></pattern>
+<pattern id="hr" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="var(--red)" opacity=".12"/><circle cx="5" cy="5" r="1.6" fill="var(--red)" opacity=".55"/></pattern>
+<pattern id="hg" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--grn)" opacity=".14"/><path d="M0 4h8" stroke="var(--grn)" stroke-width="1.5" opacity=".5"/></pattern>
+</defs>
+<rect x="30" y="34" width="512" height="476" rx="10" fill="#000" opacity=".08"/>
+<rect x="20" y="20" width="512" height="476" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<g id="pads" fill="var(--mut)" opacity=".55"></g>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path class="trace" stroke="var(--blue)" d="M258 120 H270 V200 H282"/>
+<path class="trace" stroke="var(--amb)" d="M395 222 V234 H270 V270 H160 V282"/>
+<path class="trace" stroke="var(--red)" d="M282 420 H270 V450 H258"/>
+<path class="trace" stroke="var(--grn)" d="M62 420 H36"/>
+</g>
+<a href="#booth" aria-label="Booth MAC project">
+<rect class="blk" x="62" y="62" width="196" height="196" rx="6" fill="url(#hb)" stroke="var(--blue)" stroke-width="2.5"/>
+<text x="78" y="96" font-family="Space Grotesk" font-weight="700" font-size="20" fill="var(--ink)">Booth MAC</text>
+<text x="78" y="118" font-family="Inter" font-size="13" fill="var(--mut)">Radix-4/8, 3 modes</text>
+<g fill="var(--blue)" opacity=".85"><rect x="78" y="140" width="34" height="34" rx="3"/><rect x="118" y="140" width="34" height="34" rx="3"/><rect x="158" y="140" width="34" height="34" rx="3"/><rect x="198" y="140" width="34" height="34" rx="3" opacity=".4"/><rect x="78" y="180" width="34" height="34" rx="3"/><rect x="118" y="180" width="34" height="34" rx="3"/><rect x="158" y="180" width="34" height="34" rx="3" opacity=".4"/><rect x="198" y="180" width="34" height="34" rx="3" opacity=".4"/></g>
+<text x="78" y="240" font-family="JetBrains Mono" font-size="12" fill="var(--mut)">3x3 window, 9 MACs</text>
+</a>
+<a href="#riscv" aria-label="RISC-V pipeline project">
+<rect class="blk" x="282" y="62" width="226" height="160" rx="6" fill="url(#ha)" stroke="var(--amb)" stroke-width="2.5"/>
+<text x="298" y="96" font-family="Space Grotesk" font-weight="700" font-size="20" fill="var(--ink)">RV32I pipeline</text>
+<text x="298" y="118" font-family="Inter" font-size="13" fill="var(--mut)">5 stages, in progress</text>
+<g font-family="JetBrains Mono" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">
+<rect x="298" y="140" width="34" height="56" rx="3" fill="var(--amb)" opacity=".55"/><text x="315" y="172">IF</text>
+<rect x="340" y="140" width="34" height="56" rx="3" fill="var(--amb)" opacity=".55"/><text x="357" y="172">ID</text>
+<rect x="382" y="140" width="34" height="56" rx="3" fill="var(--amb)" opacity=".55"/><text x="399" y="172">EX</text>
+<rect x="424" y="140" width="34" height="56" rx="3" fill="var(--amb)" opacity=".55"/><text x="441" y="172">MEM</text>
+<rect x="466" y="140" width="30" height="56" rx="3" fill="var(--amb)" opacity=".55"/><text x="481" y="172">WB</text>
+</g>
+</a>
+<a href="#skills" aria-label="Verification skills">
+<rect class="blk" x="282" y="246" width="226" height="226" rx="6" fill="url(#hr)" stroke="var(--red)" stroke-width="2.5"/>
+<text x="298" y="280" font-family="Space Grotesk" font-weight="700" font-size="20" fill="var(--ink)">Verification</text>
+<text x="298" y="302" font-family="Inter" font-size="13" fill="var(--mut)">SystemVerilog, Synopsys VCS</text>
+<polyline points="298,400 318,400 318,370 338,370 338,400 358,400 358,370 378,370 378,400 398,400 398,370 418,370 418,400 438,400 438,370 458,370 458,400 490,400" fill="none" stroke="var(--red)" stroke-width="2.5"/>
+<polyline points="298,446 418,446 418,422 438,422 438,446 490,446" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+<text x="298" y="362" font-family="JetBrains Mono" font-size="11" fill="var(--mut)">clk</text>
+<text x="298" y="416" font-family="JetBrains Mono" font-size="11" fill="var(--mut)">valid_out</text>
+</a>
+<a href="#booth-board" aria-label="FPGA implementation">
+<rect class="blk" x="62" y="282" width="196" height="190" rx="6" fill="url(#hg)" stroke="var(--grn)" stroke-width="2.5"/>
+<text x="78" y="316" font-family="Space Grotesk" font-weight="700" font-size="20" fill="var(--ink)">FPGA</text>
+<text x="78" y="338" font-family="Inter" font-size="13" fill="var(--mut)">Basys 3, Artix-7</text>
+<g fill="var(--grn)"><circle cx="90" cy="372" r="6"/><circle cx="112" cy="372" r="6"/><circle cx="134" cy="372" r="6"/><circle cx="156" cy="372" r="6" opacity=".3"/><circle cx="178" cy="372" r="6" opacity=".3"/><circle cx="200" cy="372" r="6" opacity=".3"/><circle cx="222" cy="372" r="6" opacity=".3"/></g>
+<g fill="none" stroke="var(--ink)" stroke-width="2" opacity=".7"><rect x="82" y="400" width="14" height="28" rx="3"/><rect x="104" y="400" width="14" height="28" rx="3"/><rect x="126" y="400" width="14" height="28" rx="3"/><rect x="148" y="400" width="14" height="28" rx="3"/></g>
+<text x="78" y="456" font-family="JetBrains Mono" font-size="12" fill="var(--mut)">LEDs show masked bits</text>
+</a>
+</svg>
+</div></header>
+
+<style>
+.dark{background:#0e1116;color:#eef1f5;--mut:#a3acb8;--line:#252b34;--card:#151a21;--blue:#4d8bff}
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:15px;margin:10px 0 18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:22px 0}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.steps b{display:block;font-family:"Space Grotesk";font-size:16px;margin-bottom:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,24px)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.modes button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:inherit;font:600 15px Inter;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.modes button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+#bits{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+#bits span{aspect-ratio:1;border-radius:3px;background:var(--blue);transition:background .25s,opacity .25s}
+#bits span.off{background:var(--line);opacity:.8}
+.big{font-family:"Space Grotesk";font-weight:700;font-size:clamp(48px,7vw,72px);line-height:1;color:var(--amb)}
+#wave{width:100%;height:auto;display:block;margin-top:8px}
+ul.pts{padding-left:20px;margin:0}ul.pts li{margin-bottom:6px}
+</style>
+<section class="band dark" id="work"><div class="wrap">
+<h2>Projects</h2>
+<p class="lead">Two pieces of hardware: one finished and running on an FPGA board, one being built stage by stage.</p>
+
+<article id="booth">
+<h3 style="font-size:clamp(24px,3vw,32px)">Configurable approximate Booth multiplier and MAC on FPGA</h3>
+<div class="meta"><span>Sep 2026 to Nov 2026</span><span>Team of 3</span><span>Verilog, Vivado, Python, OpenCV, Basys 3</span></div>
+<div class="proj">
+<div>
+<p style="margin-top:0">Image filters and neural-network layers can tolerate small arithmetic errors. We built a 32-bit Booth multiplier that trades a controlled amount of precision for hardware cost, and lets you choose that trade-off at run time.</p>
+<ul class="pts">
+<li>Selectable <b>Radix-4</b> (16 partial products) or <b>Radix-8</b> (about 11) Booth encoding, built in LUT logic with DSP inference disabled.</li>
+<li>Three truncation modes: <b>Exact</b>, <b>Light</b> (lower 8 bits masked) and <b>Heavy</b> (lower 16 bits masked).</li>
+<li>An FSM-controlled MAC that accumulates nine products per 3x3 convolution window into a 64-bit result.</li>
+<li>A Python and OpenCV flow that turns an image into hex, drives a Vivado testbench with <code>$readmemh</code>, and rebuilds the output image for PSNR analysis.</li>
+</ul>
+<div class="steps">
+<div><b>Image</b>Grayscale, 3x3 windows</div>
+<div><b>Hex</b>image_to_hex.py</div>
+<div><b>RTL</b>Booth MAC in Vivado sim</div>
+<div><b>Output</b>hex_to_image.py, PSNR</div>
+</div>
+</div>
+<div style="display:grid;gap:16px">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b style="font-family:'Space Grotesk';font-size:18px">Try the truncation modes</b><span class="mono" id="mlabel" style="color:var(--mut)">lower 0 bits masked</span></div>
+<div class="modes" role="group" aria-label="Approximation mode">
+<button id="m0" data-k="0" aria-pressed="true">Exact</button><button id="m1" data-k="8" aria-pressed="false">Light</button><button id="m2" data-k="16" aria-pressed="false">Heavy</button>
+</div>
+<div id="bits" aria-label="32-bit product, most significant bit first"></div>
+<p style="margin:12px 0 0;font-size:14px;color:var(--mut)">32-bit product, MSB at top left. Masked bits are forced to zero, just as the lower LEDs went dark on the board.</p>
+</div>
+<div class="panel" id="booth-board" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center">
+<div class="big">227</div>
+<div><b>LUTs on a Basys 3 (Artix-7)</b><br><span style="color:var(--mut);font-size:15px">Fewer LUTs than the base paper's design, at the cost of higher power. Verified in simulation and demonstrated live on the board with switches, a push button and LEDs.</span></div>
+</div>
+</div>
+</div>
+<div class="panel" style="margin-top:20px">
+<b style="font-family:'Space Grotesk';font-size:18px">MAC timing: nine products, one valid output</b>
+<svg id="wave" viewBox="0 0 900 170" role="img" aria-label="Timing diagram: clock, nine input samples, counter 0 to 8, and valid_out pulsing after the ninth cycle"></svg>
+</div>
+</article>
+
+<article id="riscv" style="margin-top:clamp(48px,6vw,80px)">
+<h3 style="font-size:clamp(24px,3vw,32px)">5-stage pipelined RISC-V RV32I processor</h3>
+<div class="meta"><span style="color:var(--amb);font-weight:600">In progress, started Dec 2026</span><span>Verilog, Synopsys VCS, Vivado</span></div>
+<div class="proj">
+<div>
+<p style="margin-top:0">A classic five-stage in-order pipeline, built up from a single-cycle datapath. The goal is to measure, not just build: cycle, instruction and stall counters will show exactly how much forwarding and stall logic change CPI.</p>
+<ul class="pts">
+<li>Hazard detection, data forwarding, load-use stalls and branch flushing.</li>
+<li>Verification with RISC-V assembly tests in Synopsys VCS.</li>
+<li>Planned comparison of CPI, Fmax and LUT use against a published 5-stage FPGA core.</li>
+</ul>
+<p style="color:var(--mut);font-size:15px">Results will be posted here once they are measured.</p>
+</div>
+<div class="panel">
+<svg viewBox="0 0 440 118" style="width:100%;height:auto" role="img" aria-label="Pipeline diagram with five stages and forwarding paths from EX and MEM back to EX">
+<g font-family="JetBrains Mono" font-weight="600" font-size="15" text-anchor="middle">
+<g id="stg"></g>
+<path d="M240 52 C240 18 170 18 170 52" fill="none" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M320 52 C320 6 180 6 180 52" fill="none" stroke="var(--red)" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="212" y="14" font-size="12" font-weight="400" fill="var(--mut)">forwarding</text>
+</g>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+</svg>
+<b style="display:block;margin:14px 0 8px;font-family:'Space Grotesk'">Roadmap</b>
+<ol id="road" style="margin:0;padding-left:22px;color:var(--mut)"></ol>
+</div>
+</div>
+</article>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.sk h3{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sk h3 i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.learn .tag{border-style:dashed}
+</style>
+<section class="band" id="skills"><div class="wrap">
+<h2>Skills</h2>
+<p class="lead">What I use today, and what I am learning next for verification work.</p>
+<div class="sk" id="skgrid"></div>
+<div class="panel learn" style="margin-top:20px">
+<h3 style="font-size:18px;margin-bottom:10px">Learning now</h3>
+<span class="tag">SystemVerilog Assertions</span><span class="tag">Functional coverage</span><span class="tag">UVM</span><span class="tag">Async FIFO and CDC</span><span class="tag">CPU micro-architecture</span><span class="tag">Perl and TCL</span>
+</div>
+<h3 style="font-size:18px;margin:32px 0 10px">Coursework</h3>
+<span class="tag">Functional Verification with HDL</span><span class="tag">Digital Circuits and Systems</span><span class="tag">RTL Design and FPGA Synthesis</span><span class="tag">Static Timing Analysis</span><span class="tag">CMOS Digital Integrated Circuits</span><span class="tag">Digital VLSI Testing and Testability</span><span class="tag">Emerging Architectures for ML</span>
+</div></section>
+
+<style>
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.tl div:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:600px){.tl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tl time{color:var(--mut);font-size:15px}
+.tl p{margin:4px 0 0;color:var(--mut)}
+</style>
+<section class="band" id="experience" style="background:var(--card)"><div class="wrap">
+<h2>Education and experience</h2>
+<div class="tl" style="margin-top:24px">
+<div><time>2026 to 2028</time><span><b>M.Tech, VLSI Design</b>, Amrita Vishwa Vidyapeetham, Coimbatore<p>Verification, STA, testability and FPGA labs.</p></span></div>
+<div><time>2025</time><span><b>Cybersecurity fresher training</b>, Wipro Ltd<p>Linux administration, Bash scripting, networking (OSI, TCP/IP) and virtualization.</p></span></div>
+<div><time>Mar to Apr 2025</time><span><b>PLC Programmer</b>, Universal Automation and Systems<p>Developed and tested PLC programs for industrial automation systems.</p></span></div>
+<div><time>2021 to 2025</time><span><b>B.Tech, Electronics and Communication Engineering</b>, Amrita Vishwa Vidyapeetham, Chennai<p>Built a Verilog voting machine in Vivado and microcontroller projects on Arduino and ESP32.</p></span></div>
+</div>
+</div></section>
+
+<style>
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.ach div{padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ach strong{display:block;font-family:"Space Grotesk";font-size:30px;line-height:1.1;margin-bottom:6px}
+.ach span{color:var(--mut);font-size:15px}
+</style>
+<section class="band" id="achievements"><div class="wrap">
+<h2>Achievements</h2>
+<div class="ach" style="margin-top:24px">
+<div><strong style="color:var(--blue)">AIR 7823</strong><b>GATE 2025 qualified</b><br><span>Electronics and Communication Engineering</span></div>
+<div><strong style="color:var(--red)">1st prize</strong><b>Circuit Forge, Tantrotsav</b><br><span>Amrita Vishwa Vidyapeetham, 2024</span></div>
+<div><strong style="color:var(--amb)">Finalist</strong><b>Prayukti 2023 Hackathon</b><br><span>Bannari Amman Institute of Technology, Erode</span></div>
+<div><strong style="color:var(--grn)">Captain</strong><b>Table tennis team</b><br><span>Amrita Vishwa Vidyapeetham, Chennai, 2022 to 2025</span></div>
+</div>
+</div></section>
+
+<style>
+#contact h2{font-size:clamp(34px,5vw,56px)}
+.cl{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cl .btn{border-color:#eef1f5;color:#eef1f5}
+#copy{background:var(--blue);border-color:var(--blue);color:#fff;cursor:pointer;font:600 16px Inter}
+footer{padding:24px max(5vw,16px);font-size:14px;color:#a3acb8;background:#0e1116;border-top:1px solid #252b34}
+</style>
+<section class="band dark" id="contact"><div class="wrap">
+<h2>Let's talk hardware</h2>
+<p class="lead">Looking for Design Verification and RTL Design internships for 2027. The fastest way to reach me is email.</p>
+<p style="font-size:clamp(20px,3vw,28px);font-family:'Space Grotesk';margin:0"><a href="mailto:chanakiyan@gmail.com">chanakiyan@gmail.com</a></p>
+<div class="cl">
+<button class="btn" id="copy" type="button">Copy email</button>
+<a class="btn" href="https://www.linkedin.com/in/c6s7/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/chanakiyan-s" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div></section>
+<footer><div class="wrap">Chanakiyan S, M.Tech VLSI Design, Coimbatore</div></footer>
+
+<script>
+{
+const pads=document.getElementById('pads');let p='';
+for(let i=0;i<14;i++){const x=44+i*34;p+=`<rect x="${x}" y="26" width="14" height="10" rx="2"/><rect x="${x}" y="480" width="14" height="10" rx="2"/>`;}
+for(let i=0;i<13;i++){const y=48+i*33;p+=`<rect x="26" y="${y}" width="10" height="14" rx="2"/><rect x="516" y="${y}" width="10" height="14" rx="2"/>`;}
+pads.innerHTML=p;
+
+const bits=document.getElementById('bits');bits.innerHTML=Array.from({length:32},()=>'<span></span>').join('');
+const cells=[...bits.children],lab=document.getElementById('mlabel'),btns=[...document.querySelectorAll('.modes button')];
+function setMode(k){cells.forEach((c,i)=>c.classList.toggle('off',i>=32-k));lab.textContent=`lower ${k} bits masked`;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));}
+btns.forEach(b=>b.addEventListener('click',()=>setMode(+b.dataset.k)));
+
+const W=document.getElementById('wave');const ink=getComputedStyle(W).color;
+const x0=90,cw=(900-x0-10)/11;let s='';const rows=[['clk',30],['pixel_in',72],['count',114],['valid_out',152]];
+rows.forEach(([n,y])=>s+=`<text x="0" y="${y+5}" font-family="JetBrains Mono" font-size="13" fill="var(--mut)">${n}</text>`);
+let c=`M${x0} 42`;for(let i=0;i<11;i++){const a=x0+i*cw;c+=` L${a} 42 L${a} 18 L${a+cw/2} 18 L${a+cw/2} 42`;}c+=` L${x0+11*cw} 42`;
+s+=`<path d="${c}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+for(let i=0;i<11;i++){const a=x0+i*cw+3,b=a+cw-6,act=i>=1&&i<=9;
+s+=`<path d="M${a} 72 l5 -12 H${b-5} l5 12 l-5 12 H${a+5} z" fill="${act?'color-mix(in srgb,var(--amb) 30%,transparent)':'none'}" stroke="var(--mut)" stroke-width="1.2"/>`;
+if(act){s+=`<text x="${(a+b)/2}" y="76" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="currentColor">p${i}</text>`;
+s+=`<text x="${(a+b)/2}" y="118" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="currentColor">${i-1}</text>`;}
+s+=`<path d="M${a} 114 l5 -12 H${b-5} l5 12 l-5 12 H${a+5} z" fill="none" stroke="var(--mut)" stroke-width="1.2"/>`;}
+const v1=x0+10*cw;s+=`<path d="M${x0} 162 H${v1} V142 H${v1+cw} V162 H${x0+11*cw}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;
+s+=`<text x="${v1-6}" y="156" text-anchor="end" font-family="Inter" font-size="12" fill="var(--red)">result ready</text>`;
+W.innerHTML=s;
+
+const stg=document.getElementById('stg');stg.innerHTML=['IF','ID','EX','MEM','WB'].map((t,i)=>`<rect x="${10+i*84}" y="52" width="72" height="56" rx="6" fill="color-mix(in srgb,var(--amb) 40%,transparent)" stroke="var(--amb)" stroke-width="2"/><text x="${46+i*84}" y="86" fill="currentColor">${t}</text>`).join('');
+document.querySelector('#riscv svg').style.color=getComputedStyle(document.getElementById('riscv')).color;
+const road=['Single-cycle datapath','5-stage pipeline','Hazards and forwarding','Counters and CPI'];
+document.getElementById('road').innerHTML=road.map(t=>`<li>${t}</li>`).join('');
+
+const sk=[['HDL and design','var(--blue)',['Verilog','SystemVerilog','FSM design','Arithmetic datapaths','Pipelining','Testbench development']],
+['Tools','var(--red)',['Xilinx Vivado','Synopsys VCS','Simulation debug','Synthesis','Static timing analysis']],
+['FPGA and hardware','var(--grn)',['Basys 3 (Artix-7)','XDC pin mapping','Arduino, ESP32','Oscilloscope','Logic analyzer','Multimeter','Soldering']],
+['Programming','var(--amb)',['Python (OpenCV)','C','C++','SQL','Linux','Bash','Git']]];
+document.getElementById('skgrid').innerHTML=sk.map(([h,c,l])=>`<div class="panel"><h3><i style="background:${c}"></i>${h}</h3>${l.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`).join('');
+
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('chanakiyan@gmail.com');e.target.textContent='Copied';}catch(_){e.target.textContent='chanakiyan@gmail.com';}setTimeout(()=>e.target.textContent='Copy email',2200);});
+}
+</script>
+</body>
+</html>
